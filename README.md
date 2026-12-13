@@ -112,6 +112,32 @@ PhoneFormField(
 );
 ```
 
+### Custom flags
+
+`flagBuilder` replaces the circle flags, for example with square flags or
+flags from your own assets. Set it on the country button and on the country
+selector. It receives the country, the configured `flagSize` and whether the
+field is enabled: the default flag is grayscaled while the field is disabled,
+a custom flag decides, for example with `GrayScale`:
+
+```dart
+Widget squareFlag(BuildContext context, CountryFlagDetails details) =>
+    GrayScale(
+      visible: !details.enabled,
+      child: Image.asset(
+        'assets/flags/${details.isoCode.name.toLowerCase()}.png',
+        width: details.size,
+      ),
+    );
+
+PhoneFormField(
+  countryButtonStyle: CountryButtonStyle(flagBuilder: squareFlag),
+  countrySelectorNavigator: CountrySelectorNavigator.page(
+    flagBuilder: squareFlag,
+  ),
+);
+```
+
 ### Preloading flags
 
 On the web the flags are assets downloaded on demand, which can cause a flash
@@ -236,6 +262,7 @@ All built-in navigators accept the following parameters:
 | `subtitleStyle`, `titleStyle` | `null` | Text styles of the list items |
 | `searchBoxDecoration`, `searchBoxTextStyle`, `searchBoxIconColor` | `null` | Styling of the search box |
 | `scrollPhysics` | `null` | Scroll physics of the country list |
+| `flagBuilder` | `null` | Builds the flag of each country instead of the circle flag |
 
 ### Reusing the selector without the field
 

@@ -1,4 +1,12 @@
 
+## [12.1.0]
+- Added `flagBuilder` to `CountryButtonStyle`, `CountrySelectorNavigator`
+  (all navigators) and `CountrySelector.page`/`.sheet`, to replace the circle
+  flags, eg: square flags or flags from the app's assets. The builder gets a
+  `CountryFlagDetails` with the country, the configured `flagSize` and
+  whether the field is enabled, so a custom flag decides how it looks while
+  the field is disabled (the default flag keeps being grayscaled).
+
 ## [12.0.8]
 - Added `CountryButtonStyle.suffix` to display a widget after the dropdown
   icon, eg: a `VerticalDivider` separating the country button from the phone

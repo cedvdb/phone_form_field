@@ -16,6 +16,7 @@ abstract class CountrySelectorNavigator {
   final Color? searchBoxIconColor;
   final ScrollPhysics? scrollPhysics;
   final double flagSize;
+  final CountryFlagBuilder? flagBuilder;
   final Color? backgroundColor;
   final bool useRootNavigator;
 
@@ -34,6 +35,7 @@ abstract class CountrySelectorNavigator {
     this.backgroundColor,
     this.scrollPhysics,
     this.flagSize = 40,
+    this.flagBuilder,
     this.useRootNavigator = true,
   }) : showDialCode = showDialCode ?? true;
 
@@ -67,6 +69,7 @@ abstract class CountrySelectorNavigator {
         searchBoxIconColor: searchBoxIconColor,
         scrollPhysics: scrollPhysics,
         flagSize: flagSize,
+        flagBuilder: flagBuilder,
       ),
     );
   }
@@ -87,6 +90,7 @@ abstract class CountrySelectorNavigator {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     ScrollPhysics? scrollPhysics,
+    CountryFlagBuilder? flagBuilder,
   }) = DialogNavigator._;
 
   const factory CountrySelectorNavigator.page({
@@ -101,6 +105,7 @@ abstract class CountrySelectorNavigator {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     ScrollPhysics? scrollPhysics,
+    CountryFlagBuilder? flagBuilder,
   }) = PageNavigator._;
 
   const factory CountrySelectorNavigator.bottomSheet({
@@ -117,6 +122,7 @@ abstract class CountrySelectorNavigator {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     ScrollPhysics? scrollPhysics,
+    CountryFlagBuilder? flagBuilder,
   }) = BottomSheetNavigator._;
 
   const factory CountrySelectorNavigator.modalBottomSheet({
@@ -134,6 +140,7 @@ abstract class CountrySelectorNavigator {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     ScrollPhysics? scrollPhysics,
+    CountryFlagBuilder? flagBuilder,
   }) = ModalBottomSheetNavigator._;
 
   const factory CountrySelectorNavigator.draggableBottomSheet({
@@ -155,6 +162,7 @@ abstract class CountrySelectorNavigator {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     ScrollPhysics? scrollPhysics,
+    CountryFlagBuilder? flagBuilder,
     bool useRootNavigator,
   }) = DraggableModalBottomSheetNavigator._;
 }
@@ -178,6 +186,7 @@ class DialogNavigator extends CountrySelectorNavigator {
     super.searchBoxTextStyle,
     super.searchBoxIconColor,
     super.scrollPhysics,
+    super.flagBuilder,
     super.backgroundColor,
   });
 
@@ -215,6 +224,7 @@ class PageNavigator extends CountrySelectorNavigator {
     super.searchBoxTextStyle,
     super.searchBoxIconColor,
     super.scrollPhysics,
+    super.flagBuilder,
   });
 
   Localizations _getCountrySelectorPage({
@@ -241,6 +251,7 @@ class PageNavigator extends CountrySelectorNavigator {
           searchBoxTextStyle: searchBoxTextStyle,
           searchBoxIconColor: searchBoxIconColor,
           scrollPhysics: scrollPhysics,
+          flagBuilder: flagBuilder,
         ),
       ),
     );
@@ -275,6 +286,7 @@ class BottomSheetNavigator extends CountrySelectorNavigator {
     super.searchBoxTextStyle,
     super.searchBoxIconColor,
     super.scrollPhysics,
+    super.flagBuilder,
     super.backgroundColor,
   });
 
@@ -320,6 +332,7 @@ class ModalBottomSheetNavigator extends CountrySelectorNavigator {
     super.searchBoxTextStyle,
     super.searchBoxIconColor,
     super.scrollPhysics,
+    super.flagBuilder,
     super.backgroundColor,
   });
 
@@ -366,6 +379,7 @@ class DraggableModalBottomSheetNavigator extends CountrySelectorNavigator {
     super.searchBoxTextStyle,
     super.searchBoxIconColor,
     super.scrollPhysics,
+    super.flagBuilder,
     super.backgroundColor,
     super.useRootNavigator = true,
   });

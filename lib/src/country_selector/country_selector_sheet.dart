@@ -23,6 +23,7 @@ class CountrySelectorSheet extends CountrySelectorBase {
     super.searchBoxTextStyle,
     super.searchBoxIconColor,
     super.flagSize,
+    super.flagBuilder,
   });
 
   @override
@@ -70,6 +71,7 @@ class CountrySelectorSheetState
                 showDialCode: widget.showDialCode,
                 onTap: (country) => widget.onCountrySelected(country.isoCode),
                 flagSize: widget.flagSize,
+                flagBuilder: widget.flagBuilder,
                 scrollController: widget.scrollController,
                 scrollPhysics: widget.scrollPhysics,
                 noResultMessage: widget.noResultMessage,
