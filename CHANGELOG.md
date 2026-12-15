@@ -1,4 +1,9 @@
 
+## [12.1.1]
+- Fixed `CountrySelectorNavigator.bottomSheet()` throwing a type error and
+  losing the selection when a country was picked: it popped the route below
+  the sheet with the country instead of closing the sheet (#343).
+
 ## [12.1.0]
 - Added `flagBuilder` to `CountryButtonStyle`, `CountrySelectorNavigator`
   (all navigators) and `CountrySelector.page`/`.sheet`, to replace the circle

@@ -50,6 +50,46 @@ void main() {
       expect(find.byType(CountrySelectorSheet), findsOneWidget);
     });
 
+    testWidgets(
+        'should return the country selected in a bottom sheet '
+        'without closing the page below', (tester) async {
+      const nav = CountrySelectorNavigator.bottomSheet(
+        countries: [IsoCode.FR, IsoCode.BE],
+      );
+      IsoCode? selected;
+      await tester.pumpWidget(MaterialApp(
+        home: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              // a route whose result type is not IsoCode, see #343
+              MaterialPageRoute<bool>(
+                builder: (_) => Scaffold(
+                  body: Builder(
+                    builder: (ctx) => TextButton(
+                      onPressed: () async => selected = await nav.show(ctx),
+                      child: const Text('select'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            child: const Text('page'),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('page'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('select'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('BE')));
+      await tester.pumpAndSettle();
+
+      expect(selected, IsoCode.BE);
+      expect(find.byType(CountrySelectorSheet), findsNothing);
+      expect(find.text('select'), findsOneWidget);
+    });
+
     testWidgets('should navigate to draggable sheet', (tester) async {
       const nav = CountrySelectorNavigator.draggableBottomSheet();
       await tester.pumpWidget(getApp((ctx) => nav.show(ctx)));

@@ -295,7 +295,8 @@ class BottomSheetNavigator extends CountrySelectorNavigator {
     BuildContext context,
   ) {
     IsoCode? selected;
-    final ctrl = showBottomSheet(
+    late final PersistentBottomSheetController ctrl;
+    ctrl = showBottomSheet(
       backgroundColor: backgroundColor,
       context: context,
       builder: (_) => MediaQuery(
@@ -305,7 +306,9 @@ class BottomSheetNavigator extends CountrySelectorNavigator {
             inputContext: context,
             onCountrySelected: (country) {
               selected = country;
-              Navigator.pop(context, country);
+              // A persistent bottom sheet is not a route: popping the
+              // navigator would close the page below with the country.
+              ctrl.close();
             },
           ),
         ),
