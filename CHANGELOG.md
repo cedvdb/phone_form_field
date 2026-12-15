@@ -1,4 +1,8 @@
 
+## [12.1.2]
+- Fixed the Arabic hint of the country selector search box: "ابحث"
+  (search) instead of "يبحث" (he searches) (#304).
+
 ## [12.1.1]
 - Fixed `CountrySelectorNavigator.bottomSheet()` throwing a type error and
   losing the selection when a country was picked: it popped the route below

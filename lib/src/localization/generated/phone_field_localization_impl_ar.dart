@@ -40,7 +40,7 @@ class PhoneFieldLocalizationImplAr extends PhoneFieldLocalizationImpl {
   String get noResultMessage => 'لا نتيجة';
 
   @override
-  String get search => 'يبحث';
+  String get search => 'ابحث';
 
   @override
   String get typeToSearch => 'اكتب هنا للبحث عن دولة';

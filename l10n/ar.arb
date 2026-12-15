@@ -28,7 +28,7 @@
     }
   },
   "noResultMessage": "لا نتيجة",
-  "search": "يبحث",
+  "search": "ابحث",
   "typeToSearch": "اكتب هنا للبحث عن دولة",
   "selectCountry": "{country} يختار",
   "@selectCountry": {
