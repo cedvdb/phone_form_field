@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
+import 'src/country_selector/country_selector_base.dart';
 import 'src/country_selector/country_selector_page.dart';
 import 'src/country_selector/country_selector_sheet.dart';
 
@@ -39,6 +40,7 @@ abstract class CountrySelector {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     double? flagSize,
+    CountryFlagBuilder? flagBuilder,
   }) {
     return CountrySelectorPage(
       onCountrySelected: onCountrySelected,
@@ -55,6 +57,7 @@ abstract class CountrySelector {
       searchBoxTextStyle: searchBoxTextStyle,
       searchBoxIconColor: searchBoxIconColor,
       flagSize: flagSize,
+      flagBuilder: flagBuilder,
     );
   }
 
@@ -77,6 +80,7 @@ abstract class CountrySelector {
     TextStyle? searchBoxTextStyle,
     Color? searchBoxIconColor,
     double? flagSize,
+    CountryFlagBuilder? flagBuilder,
   }) {
     return CountrySelectorSheet(
       onCountrySelected: onCountrySelected,
@@ -93,6 +97,7 @@ abstract class CountrySelector {
       searchBoxTextStyle: searchBoxTextStyle,
       searchBoxIconColor: searchBoxIconColor,
       flagSize: flagSize,
+      flagBuilder: flagBuilder,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:phone_form_field/country_selector.dart' show CountryFlagBuilder;
 
 class CountryButtonStyle {
   /// Text style of the country dial code inside the country button
@@ -41,6 +42,20 @@ class CountryButtonStyle {
   /// {@endtemplate}
   final Widget? suffix;
 
+  /// {@template phone_form_field.CountryButtonStyle.flagBuilder}
+  /// Builds the flag of the country button in place of the default
+  /// circle flag, eg: square or rounded flags, or flags from the app's own
+  /// assets. It is called again when the country changes. To change the flags
+  /// of the country selector too, pass the same builder to
+  /// [CountrySelectorNavigator].
+  ///
+  /// It is only shown when [showFlag] is true, and receives [flagSize] and
+  /// whether the field is enabled in its [CountryFlagDetails]: unlike the
+  /// default flag, it is not grayscaled by the package while the field is
+  /// disabled (wrap it in a [GrayScale] for that).
+  /// {@endtemplate}
+  final CountryFlagBuilder? flagBuilder;
+
   const CountryButtonStyle({
     this.textStyle,
     this.padding,
@@ -52,6 +67,7 @@ class CountryButtonStyle {
     this.dropdownIconColor,
     this.borderRadius,
     this.suffix,
+    this.flagBuilder,
   });
 
   CountryButtonStyle copyWith({
@@ -65,6 +81,7 @@ class CountryButtonStyle {
     Color? dropdownIconColor,
     BorderRadius? borderRadius,
     Widget? suffix,
+    CountryFlagBuilder? flagBuilder,
   }) {
     return CountryButtonStyle(
       textStyle: textStyle ?? this.textStyle,
@@ -77,6 +94,7 @@ class CountryButtonStyle {
       dropdownIconColor: dropdownIconColor ?? this.dropdownIconColor,
       borderRadius: borderRadius ?? this.borderRadius,
       suffix: suffix ?? this.suffix,
+      flagBuilder: flagBuilder ?? this.flagBuilder,
     );
   }
 }

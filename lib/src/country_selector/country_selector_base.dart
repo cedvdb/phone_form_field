@@ -5,6 +5,33 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'country_selector_controller.dart';
 import 'localization/localization.dart';
 
+/// Builds a country flag in place of the default circle flag.
+typedef CountryFlagBuilder = Widget Function(
+  BuildContext context,
+  CountryFlagDetails details,
+);
+
+/// What a [CountryFlagBuilder] needs to draw a flag.
+class CountryFlagDetails {
+  /// The country of the flag.
+  final IsoCode isoCode;
+
+  /// The flag size configured for this place (`flagSize` of the country
+  /// button or of the country selector).
+  final double size;
+
+  /// False while the phone field is disabled. The default flag is then
+  /// grayscaled; a custom flag decides, eg: with `GrayScale(visible:
+  /// !details.enabled, child: ...)`. Always true in the country selector.
+  final bool enabled;
+
+  const CountryFlagDetails({
+    required this.isoCode,
+    required this.size,
+    this.enabled = true,
+  });
+}
+
 abstract class CountrySelectorBase extends StatefulWidget {
   /// List of countries to display in the selector
   /// Value optional in constructor.
@@ -53,6 +80,10 @@ abstract class CountrySelectorBase extends StatefulWidget {
   /// The size of the flag inside the selector
   final double flagSize;
 
+  /// Builds the flag of each country in place of the default circle flag,
+  /// eg: square flags or flags from the app's own assets.
+  final CountryFlagBuilder? flagBuilder;
+
   const CountrySelectorBase({
     super.key,
     required this.onCountrySelected,
@@ -69,6 +100,7 @@ abstract class CountrySelectorBase extends StatefulWidget {
     this.searchBoxTextStyle,
     this.searchBoxIconColor,
     double? flagSize,
+    this.flagBuilder,
   })  : countries = countries ?? IsoCode.values,
         favoriteCountries = favoriteCountries ?? const [],
         showDialCode = showDialCode ?? false,

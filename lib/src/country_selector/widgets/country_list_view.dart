@@ -1,6 +1,7 @@
 import 'package:circle_flags/circle_flags.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../country_selector_base.dart';
 import '../search/searchable_country.dart';
 import 'no_result_view.dart';
 
@@ -11,6 +12,9 @@ class CountryListView extends StatelessWidget {
   /// List of countries to display
   final List<SearchableCountry> countries;
   final double flagSize;
+
+  /// Builds the flag of each country in place of the default circle flag.
+  final CountryFlagBuilder? flagBuilder;
 
   /// list of favorite countries to display at the top
   final List<SearchableCountry> favorites;
@@ -39,6 +43,7 @@ class CountryListView extends StatelessWidget {
     this.scrollPhysics,
     this.showDialCode = true,
     this.flagSize = 40,
+    this.flagBuilder,
     this.subtitleStyle,
     this.titleStyle,
   });
@@ -67,11 +72,15 @@ class CountryListView extends StatelessWidget {
 
         return ListTile(
           key: ValueKey(country.isoCode.name),
-          leading: CircleFlag(
-            country.isoCode.name,
-            key: ValueKey('circle-flag-${country.isoCode.name}'),
-            size: flagSize,
-          ),
+          leading: flagBuilder?.call(
+                context,
+                CountryFlagDetails(isoCode: country.isoCode, size: flagSize),
+              ) ??
+              CircleFlag(
+                country.isoCode.name,
+                key: ValueKey('circle-flag-${country.isoCode.name}'),
+                size: flagSize,
+              ),
           title: Align(
             alignment: AlignmentDirectional.centerStart,
             child: Text(

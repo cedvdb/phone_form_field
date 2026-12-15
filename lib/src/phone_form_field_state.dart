@@ -237,6 +237,7 @@ class PhoneFormFieldState extends FormFieldState<PhoneNumber> {
             enabled: widget.enabled,
             borderRadius: widget.countryButtonStyle.borderRadius,
             suffix: widget.countryButtonStyle.suffix,
+            flagBuilder: widget.countryButtonStyle.flagBuilder,
           ),
         ),
       ),

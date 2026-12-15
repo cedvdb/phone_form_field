@@ -19,6 +19,9 @@ class CountryButton extends StatelessWidget {
   /// {@macro phone_form_field.CountryButtonStyle.suffix}
   final Widget? suffix;
 
+  /// {@macro phone_form_field.CountryButtonStyle.flagBuilder}
+  final CountryFlagBuilder? flagBuilder;
+
   const CountryButton({
     super.key,
     required this.isoCode,
@@ -34,6 +37,7 @@ class CountryButton extends StatelessWidget {
     this.enabled = true,
     this.borderRadius,
     this.suffix,
+    this.flagBuilder,
   });
 
   @override
@@ -69,13 +73,21 @@ class CountryButton extends StatelessWidget {
                 const SizedBox(width: 8),
               ],
               if (showFlag) ...[
-                GrayScale(
-                  visible: !enabled,
-                  child: CircleFlag(
-                    isoCode.name,
-                    size: flagSize,
-                  ),
-                ),
+                flagBuilder?.call(
+                      context,
+                      CountryFlagDetails(
+                        isoCode: isoCode,
+                        size: flagSize,
+                        enabled: enabled,
+                      ),
+                    ) ??
+                    GrayScale(
+                      visible: !enabled,
+                      child: CircleFlag(
+                        isoCode.name,
+                        size: flagSize,
+                      ),
+                    ),
                 const SizedBox(width: 8),
               ],
               if (showDialCode) ...[
