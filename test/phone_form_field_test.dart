@@ -348,6 +348,35 @@ void main() {
       controller.dispose();
     });
 
+    testWidgets(
+        'Should reset the form value of a rebuilt field with a controller',
+        (tester) async {
+      PhoneNumber? saved;
+      const initialValue = PhoneNumber(isoCode: IsoCode.FR, nsn: '');
+      final controller = PhoneController(initialValue: initialValue);
+      Widget build() => getWidget(
+            controller: controller,
+            onSaved: (phoneNumber) => saved = phoneNumber,
+            validatorBuilder: (context) =>
+                PhoneValidator.required(context, errorText: 'required'),
+          );
+      await tester.pumpWidget(build());
+      await tester.enterText(find.byType(PhoneFormField), '488997722');
+      // eg: the parent calls setState when the number changes
+      await tester.pumpWidget(build());
+
+      formKey.currentState?.reset();
+      await tester.pumpAndSettle();
+
+      expect(controller.value, equals(initialValue));
+      expect(phoneKey.currentState?.value, equals(initialValue));
+      expect(find.text('required'), findsNothing);
+      formKey.currentState?.save();
+      expect(saved, equals(initialValue));
+      expect(formKey.currentState?.validate(), isFalse);
+      controller.dispose();
+    });
+
     testWidgets('Should change value of input when controller changes',
         (tester) async {
       final controller = PhoneController();

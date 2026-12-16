@@ -1,4 +1,9 @@
 
+## [12.1.3]
+- Fixed `FormState.reset()` leaving the previous number as the form value when
+  the field has a `controller` and was rebuilt after the number changed. The
+  input was empty, but `validate()` and `onSaved` still got the old number.
+
 ## [12.1.2]
 - Fixed the Arabic hint of the country selector search box: "ابحث"
   (search) instead of "يبحث" (he searches) (#304).
