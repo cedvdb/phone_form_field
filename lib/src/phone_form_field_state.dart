@@ -101,6 +101,9 @@ class PhoneFormFieldState extends FormFieldState<PhoneNumber> {
   void reset() {
     controller.value = controller.initialValue;
     super.reset();
+    // super.reset() restores widget.initialValue, which is the value that the
+    // controller had when the widget was last built
+    setValue(controller.value);
   }
 
   void _selectCountry(BuildContext context) async {
